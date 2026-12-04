@@ -6,7 +6,7 @@ from pathlib import Path
 
 def pick_position(slot):
     """Return the approach side and first-servo position in the original controller units."""
-    if slot not in range(1, 9):
+    if type(slot) is not int or slot not in range(1, 9):
         raise ValueError("Pick slot must be an integer between 1 and 8.")
     if slot < 5:
         return "left", 930 - (slot - 1) * 50
@@ -15,7 +15,7 @@ def pick_position(slot):
 
 def layer_trace(layer):
     """Return (dispatch time in ms, instruction) for one layer, in report order."""
-    if layer not in range(1, 6):
+    if type(layer) is not int or layer not in range(1, 6):
         raise ValueError("Stacking layer must be an integer between 1 and 5.")
     elapsed = 0
     trace = []

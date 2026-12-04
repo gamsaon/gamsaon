@@ -25,4 +25,9 @@ moves = {}
 assert(step(nil, {1, 1, 0}, {red = true}, false) == nil and #moves == 0)
 assert(step(nil, {0, 1, 0}, {blue = true}, false) == "green" and #moves == 0)
 assert(step("red", {0, 0, 0}, {red = true}, true) == nil and #moves == 4)
+moves = {}
+assert(step(nil, {1, 0, 0}, {red = 0}, 0) == "red" and #moves == 0)
+assert(step(nil, {1, 0, 0}, {red = -1}, 0) == "red" and #moves == 0)
+assert(step(nil, {1, 0, 0}, {red = 1}, 0) == "red" and #moves == 1)
+assert(step("red", {0, 0, 0}, {}, 1) == nil and #moves == 4)
 print("V-REP sorter: three lanes, ties, mismatched gates and exit reset passed")

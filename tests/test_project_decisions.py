@@ -50,6 +50,8 @@ def test_xarm_slot_table_and_group_dispatch():
     assert all(layer_trace(layer)[-1][1] == "release" for layer in range(1, 6))
     with pytest.raises(ValueError):
         pick_position(0)
+    with pytest.raises(ValueError):
+        layer_trace(True)
 
 
 def test_quarter_ties_share_the_cutoff_and_constant_rank_is_undefined():

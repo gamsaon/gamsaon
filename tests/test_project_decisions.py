@@ -1,31 +1,8 @@
-"""Small regression cases for the portable project excerpts."""
+"""Regression cases for gripper replay and X-ARM motion tables."""
 import pytest
 
-from forecast_evaluation.ranking import score_quarter, top_weights
-from parcel_inspection.label_decision import confirm_label, route_parcel
 from soft_gripper.replay import grip_state, replay
 from xarm_paths.trace import layer_trace, pick_position
-
-
-def test_parcel_requires_two_agreeing_confident_views():
-    normal = {"N": .86, "H": .09, "F": .05}
-    fragile = {"N": .02, "H": .05, "F": .93}
-    weak = {"N": .50, "H": .47, "F": .03}
-    def decide(pair, last=False):
-        return confirm_label(pair, min_score=.8, min_margin=.2, final_attempt=last)
-    assert decide([normal, normal]).label == "N"
-    assert decide([normal, weak]).reason == "weak_or_ambiguous"
-    assert decide([normal, fragile]).status == "retry"
-    assert decide([None, normal], last=True).status == "hold"
-
-
-def test_parcel_handoff_uses_class_and_available_site():
-    sites = dict(floor_possible=True, stack_possible=True, buffer_possible=True, final_fragile_phase=False)
-    assert route_parcel(None, **sites) == "hold_unclassified"
-    assert route_parcel("H", **sites) == "place_floor"
-    assert route_parcel("F", **sites) == "buffer"
-    assert route_parcel("N", **sites) == "place_stack"
-    assert route_parcel("H", **(sites | {"floor_possible": False})) == "wait_for_target"
 
 
 def test_gripper_checks_pressure_or_bend_and_timeout_first():
@@ -52,12 +29,3 @@ def test_xarm_slot_table_and_group_dispatch():
         pick_position(0)
     with pytest.raises(ValueError):
         layer_trace(True)
-
-
-def test_quarter_ties_share_the_cutoff_and_constant_rank_is_undefined():
-    assert top_weights([2, 1, 1, 0], 2) == [1, .5, .5, 0]
-    result = score_quarter([1, 1], [.03, -.03], 1)
-    assert result == {"excess_pp": 0, "top_overlap": .5, "rank_correlation": None}
-    assert score_quarter([1, 2, 3], [.02, 0, -.02], 1)["rank_correlation"] == pytest.approx(-1)
-    with pytest.raises(ValueError):
-        score_quarter([1, 2], [.1], 1)

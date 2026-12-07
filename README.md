@@ -1,32 +1,32 @@
 # 김시온
 
-## 실내 배송로봇 RDD
+## RDD · RS-485 통신과 상하차 제어
 
-<img src="media/rdd_robot.png" alt="완성한 RDD 배송로봇" width="360"> <img src="media/rdd_unload.png" alt="RDD가 상자를 바닥에 내려놓는 실물 시연" width="290">
+RDD에서 센서 입력을 받고 모터에 명령을 보내는 부분을 맡았습니다. RS-485 패킷과 컨베이어·리프트의 동작 순서를 정하고 Python으로 작성했습니다. 센서와 모터는 하나씩 시험한 뒤 자율주행 담당 팀원에게 넘겼습니다. 처음 통합했을 때는 I/O는 됐는데 주행이 안 됐습니다. 팀원과 센서와 차체의 좌표계(TF)를 대조해 맞췄고, 이후 적재부터 하차와 복귀까지 확인했습니다.
 
-처음에는 상자를 어떻게 바닥에 내려놓을지부터 막혔습니다. 그래서 컨베이어 끝에 볼스크루 리프트를 붙이는 구조를 생각했고, 차체와 전장을 맡아 모터·배터리 선정부터 가공 발주, 조립, 배선까지 했습니다. 주요 장치를 공칭 24 V로 맞추고 PC용 전원은 19 V로 변환했습니다. RS-485로 I/O를 읽고 제어하는 Python 코드를 만들었고, 자율주행을 맡은 팀원과 TF를 맞춰 적재·출발·하차·복귀를 시연했습니다.
+팀 작업 환경은 [rdd_robot](https://github.com/gamsaon/rdd_robot)에 있습니다. 장비 없이 입력과 응답을 확인하는 모의 노드도 볼 수 있습니다.
 
-[RDD 실물과 저장소 안내](https://github.com/gamsaon/rdd_robot)
+## AIRBOT · LiDAR 스캔을 점군으로 바꾸기
 
-## AIRBOT 팔로 2D LiDAR 스캔하기
+<img src="media/airbot_cloud.png" alt="여러 자세의 LiDAR 스캔을 한 좌표계에 모아 만든 점군" width="555">
 
-<img src="media/airbot_cloud.png" alt="AIRBOT으로 취득한 3D 점군" width="555">
+팔이 움직이면 같은 물체도 스캔마다 다른 위치에 찍힙니다. 스캔 시각에 해당하는 팔 자세를 찾아 공통 좌표계로 변환했습니다. 수집 중간에 데이터가 빠졌을 때는 대기열 로그를 보고 처리 간격을 조정했습니다. 대표 세션에서 스캔 1,400건을 출력했고 마지막 점군에 60,630점을 저장했습니다.
 
-팔에 2D LiDAR를 달고 움직이면서 여러 방향에서 잰 거리를 한 좌표계에 모았습니다. 스캔이 중간에 빠지기 시작해서, 어느 단계에서 빠지는지 로그를 남기고 처리 간격을 조정했습니다. 대표 세션에서 스캔 1,400건이 출력으로 이어졌고 마지막 점군에 60,630점이 저장됐습니다. [airbot_lidar](airbot_lidar)에는 스캔 필터와 점군을 읽고 처리하는 코드를 정리했습니다.
+[airbot_lidar](airbot_lidar)에 스캔 필터, ROS 메시지에서 좌표 읽기, 바닥 위 물체 후보 찾기를 정리했습니다.
 
-## UR5e 블록 적층
+## UR5e · 블록 적층 경로
 
-<img src="media/ur5e_path.png" alt="UR5e 팀 프로젝트의 적층 경로 시각화" width="320">
+<img src="media/ur5e_path.png" alt="UR5e 블록 집기와 적층 경로 시각화" width="320">
 
-협동로봇설계 수업에서 팀으로 UR5e와 DH AG95를 사용해 블록을 쌓았습니다. 격자에서 블록을 집는 위치와 층마다 놓는 높이를 정했고, MoveIt 경로를 확인한 뒤 수업 장비에서 시연했습니다. [ur5e](https://github.com/gamsaon/ur5e)에서 격자 도면과 경로, 실행 환경을 볼 수 있습니다.
+팀 과제에서 격자 위치와 층별 높이를 입력으로 받아 집기·적층·복귀 경로를 만들었습니다. MoveIt으로 경로와 충돌 조건을 확인한 뒤 실제 UR5e에서 시연했습니다. [ur5e](https://github.com/gamsaon/ur5e)에 격자 설정, 경로 코드와 실행 환경이 있습니다.
 
-## 팀 프로젝트 수상
+## EMOTIBOT · 얼굴 추적과 음성 응답
 
-EMOTIBOT 팀으로 디바이스마트 2023 ICT 융합 프로젝트 공모전에서 대상을 받았습니다. 로봇이 얼굴을 따라 움직이고 음성으로 응답하는 팀 프로젝트였습니다. [팀 저장소](https://github.com/ggh-png/EMOTIBOT) · [공식 수상 결과](https://www.devicemart.co.kr/board/view?id=award_board&seq=124891)
+팀에서는 OpenCV 얼굴 위치를 시선 제어에 넘기고, 음성 인식과 음성 응답을 ROS Noetic 노드로 연결했습니다. 노드 구성과 실행 순서는 [EMOTIBOT](https://github.com/ggh-png/EMOTIBOT)에 있습니다.
 
-## 코드 확인하기
+## AIRBOT 코드 확인하기
 
-이 저장소는 Python 3.12에서 확인했습니다. 아래 시험은 장치 없이 실행할 수 있습니다.
+Python 3.12에서 합성 입력으로 필터와 점군 처리를 실행할 수 있습니다.
 
 ```sh
 python3 -m venv .venv

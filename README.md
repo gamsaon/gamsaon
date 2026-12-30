@@ -4,6 +4,8 @@
 한양대학교 ERICA 로봇융합전공 · ROAS 플랫폼개발팀<br>
 회전부에 전원과 신호를 어떻게 넘길지 설계하고, CAN 응답을 확인해 로봇의 상태를 ROS 2에서 한 모델로 볼 수 있게 연결합니다.
 
+**코드 바로가기**　[검사 셀](https://github.com/gamsaon/box-palletizing) · [전류 계측](https://github.com/gamsaon/robotics-power-sensing-lab) · [RDD](https://github.com/gamsaon/rdd_robot) · [USB 릴레이](https://github.com/gamsaon/Additional-software) · [AIRBOT](https://github.com/gamsaon/gamsaon) · [UR5e](https://github.com/gamsaon/ur5e)
+
 ## 01　[회전 검사대와 NERO·Panda 검사 셀](https://github.com/gamsaon/box-palletizing)
 
 검사판 세 개가 함께 회전해도 모터 선이 꼬이지 않도록 중공 슬립링 12접점을 모터 한 대에 네 가닥씩 나눠 썼습니다. 검사대의 기구·전장과 NERO 쪽 이송 및 통합을 맡았습니다. Panda가 상자 한 개를 인수해 적재한 것은 팀 시연 결과입니다.
